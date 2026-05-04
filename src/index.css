@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-verdant-bg: var(--verdant-bg);
+  --color-verdant-green: var(--verdant-green);
+  --color-verdant-blue: var(--verdant-blue);
+  --color-verdant-accent: var(--verdant-accent);
+}
+
+:root {
+  --verdant-bg: #f8faf9;
+  --verdant-green: #2fa220;
+  --verdant-blue: #234e70;
+  --verdant-accent: #e0f2f1;
+}
+
+:root.dark {
+  --verdant-bg: #0f1715;
+  --verdant-green: #4ade80;
+  --verdant-blue: #7dd3fc;
+  --verdant-accent: #1e293b;
+}
+
+body {
+  background-color: var(--color-verdant-bg);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+:root {
+  --text-color: #000000;
+  --card-bg: #ffffff;
+  --border-color: #e5e7eb;
+}
+
+:root.dark {
+  --text-color: #f1f5f9;
+  --card-bg: #1e2927;
+  --border-color: #334139;
+}
+
+.bg-card { background-color: var(--card-bg); }
+.border-theme { border-color: var(--border-color); }
+.text-theme { color: var(--text-color); }

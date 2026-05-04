@@ -1,0 +1,29 @@
+{
+  "entities": {
+    "JournalEntry": {
+      "title": "Journal Entry",
+      "description": "A single journal entry recorded by a user",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the entry" },
+        "content": { "type": "string", "description": "The main text body of the entry" },
+        "date": { "type": "string", "format": "date", "description": "The journal date" },
+        "tags": { 
+          "type": "array", 
+          "items": { "type": "string" }, 
+          "description": "List of tags associated with the entry" 
+        },
+        "userId": { "type": "string", "description": "The owner's UID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["title", "content", "date", "userId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/entries/{entryId}": {
+      "schema": "JournalEntry",
+      "description": "Collection of all journal entries"
+    }
+  }
+}
